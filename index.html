@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Draxxil's Remakes!</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/pfp.png" />
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" as="style" />
+  <link rel="preload" href="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/0x1900-000000-80-0-0.jpg" as="image" />
+  <link rel="preload" href="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/artworks-jE0xNdzhN3RT-0-t500x500.jpg" as="image" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0a0a0a;
+      color: #d0d0d0;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    body.loaded {
+      opacity: 1;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(
+        135deg,
+        rgba(20, 20, 20, 0.8) 0%,
+        rgba(50, 50, 50, 0.6) 50%,
+        rgba(20, 20, 20, 0.8) 100%
+      );
+      backdrop-filter: blur(10px);
+      z-index: -1;
+      opacity: 0.5;
+      animation: shimmer 8s infinite ease-in-out;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 200% 200%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .preloader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #0a0a0a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      opacity: 1;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .preloader::after {
+      content: 'Loading...';
+      color: #d0d0d0;
+      font-size: 1.5em;
+      animation: pulse 1.5s infinite;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      opacity: 0;
+      animation: fadeInContainer 0.6s ease-in-out 0.3s forwards;
+    }
+
+    .sidebar {
+      background: #252525;
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      border-radius: 12px;
+      margin: 15px;
+      border: 1px solid #333333;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+      animation: slideInSidebar 0.5s ease-in-out 0.5s forwards;
+    }
+
+    .sidebar:hover {
+      transform: scale(1.03);
+    }
+
+    .sidebar h2 {
+      font-size: 1.5em;
+      margin-bottom: 15px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar li {
+      margin: 10px 0;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      padding: 10px 15px;
+      background: #2a2a2a;
+      border-radius: 8px;
+      color: #d0d0d0;
+      font-size: 1.1em;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: inset 0 0 3px #333333;
+    }
+
+    .sidebar a:hover {
+      background: #3a3a3a;
+      transform: translateY(-2px);
+      color: #4a6fa5;
+    }
+
+    .sidebar a.active {
+      box-shadow: 0 0 8px rgba(74, 111, 165, 0.5);
+    }
+
+    .sidebar a::before {
+      margin-right: 10px;
+      font-size: 1.2em;
+    }
+
+    .sidebar a[href*="#Discord"]::before { content: '💬'; }
+    .sidebar a[href*="#products"]::before { content: ''; }
+
+    .header {
+      text-align: center;
+      padding: 60px 0;
+      background: #1c1c1c;
+      backdrop-filter: blur(8px);
+      border: 1px solid #333333;
+      border-radius: 12px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+      animation: fadeInHeader 0.6s ease-in-out forwards;
+    }
+
+    .header:hover {
+      transform: scale(1.03);
+    }
+
+    .header h1 {
+      font-size: 3.2em;
+      margin: 0;
+      color: #ffffff;
+    }
+
+    .header p {
+      font-size: 1.3em;
+      opacity: 0.9;
+      min-height: 1.5em;
+      color: #d0d0d0;
+    }
+
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;
+      white-space: nowrap;
+      border-right: 0.2em solid #4a6fa5;
+      animation: blinkCursor 0.6s step-end infinite, scaleText 0.4s ease-in-out;
+    }
+
+    @keyframes scaleText {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .fade-out {
+      animation: fadeOut 0.4s ease-in-out forwards;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+
+    .section {
+      margin: 25px 0;
+      padding: 25px;
+      background: #1c1c1c;
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      border: 1px solid #333333;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      transform-origin: center center;
+      opacity: 0;
+      animation: fadeInSection 0.6s ease-in-out forwards;
+    }
+
+    .section:nth-child(1) { animation-delay: 0.6s; }
+    .section:nth-child(2) { animation-delay: 0.8s; }
+
+    .section:hover {
+      transform: scale(1.03);
+    }
+
+    .section h2 {
+      font-size: 1.9em;
+      margin-bottom: 15px;
+      color: #ffffff;
+    }
+
+    .section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .section ul li {
+      padding: 12px 0;
+      font-size: 1.1em;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 25px;
+      background: #252525;
+      backdrop-filter: blur(8px);
+      color: #d0d0d0;
+      width: 100%;
+      border: 1px solid #333333;
+      transition: transform 0.2s ease;
+      opacity: 0;
+      animation: fadeInFooter 0.6s ease-in-out 1s forwards;
+    }
+
+    .footer:hover {
+      transform: scale(1.03);
+    }
+
+    .footer a {
+      color: #4a6fa5;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .footer a:hover {
+      color: #6b8fbf;
+    }
+
+    .footer-shop-link, .footer-discord-link {
+      display: inline-block;
+      background: #2a2a2a;
+      color: #d0d0d0;
+      padding: 10px 20px;
+      border: 1px solid #444444;
+      border-radius: 8px;
+      font-size: 1.1em;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      margin-left: 10px;
+    }
+
+    .footer-shop-link:hover, .footer-discord-link:hover {
+      background: #3a3a3a;
+      transform: scale(1.05);
+      box-shadow: 0 0 8px rgba(74, 111, 165, 0.3);
+    }
+
+    a {
+      color: #4a6fa5;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: #6b8fbf;
+    }
+
+    .download-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(10, 10, 10, 0.8);
+      backdrop-filter: blur(5px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 1000;
+      animation: fadeInOut 1.5s ease-in-out;
+    }
+
+    .download-overlay .overlay-card {
+      background: #252525;
+      backdrop-filter: blur(8px);
+      border: 1px solid #333333;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: inset 0 0 5px #333333;
+      max-width: 400px;
+      width: 90%;
+    }
+
+    .download-overlay p {
+      font-size: 1.3em;
+      margin: 10px 0;
+      color: #d0d0d0;
+    }
+
+    #reviews .reviews-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    #reviews .review-card {
+      background: #252525;
+      backdrop-filter: blur(8px);
+      border: 1px solid #333333;
+      border-radius: 10px;
+      padding: 15px;
+      flex: 1 1 300px;
+      max-width: 100%;
+      box-shadow: inset 0 0 5px #333333;
+      transition: transform 0.2s ease;
+    }
+
+    #reviews .review-card:hover {
+      transform: scale(1.03);
+    }
+
+    #reviews .review-text {
+      font-style: italic;
+      font-size: 1em;
+      margin-bottom: 10px;
+      color: #d0d0d0;
+    }
+
+    #reviews .review-author {
+      font-size: 1.1em;
+      color: #ffffff;
+    }
+
+    #reviews .review-rating {
+      color: #aaaaaa;
+      font-size: 1em;
+      margin-top: 5px;
+    }
+
+    #products .products-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    #products .product-card {
+      background: #252525;
+      backdrop-filter: blur(8px);
+      border: 1px solid #333333;
+      border-radius: 10px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: inset 0 0 5px #333333;
+      transition: transform 0.2s ease;
+      position: relative;
+    }
+
+    #products .product-card:hover {
+      transform: scale(1.03);
+    }
+
+    #products .product-image {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #333333;
+    }
+
+    #products .product-title {
+      font-size: 1.2em;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    #products .product-button {
+      background: #2a2a2a;
+      color: #d0d0d0;
+      padding: 10px 20px;
+      border: 1px solid #444444;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: background 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    #products .product-button:hover {
+      background: #3a3a3a;
+      transform: scale(1.05);
+    }
+
+    #products .product-button::before {
+      content: '⬇';
+      margin-right: 5px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fadeInOut {
+      0%   { opacity: 0; transform: scale(0.98); }
+      10%  { opacity: 1; transform: scale(1); }
+      90%  { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0.98); }
+    }
+
+    @keyframes fadeInContainer {
+      0%   { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInSidebar {
+      0%   { opacity: 0; transform: translateX(-15px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes fadeInHeader {
+      0%   { opacity: 0; transform: translateY(-15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInSection {
+      0%   { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInFooter {
+      0%   { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeOut {
+      0%   { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes fadeIn {
+      0%   { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes blinkCursor {
+      0%  { border-right-color: #4a6fa5; }
+      50% { border-right-color: transparent; }
+      100% { border-right-color: #4a6fa5; }
+    }
+
+    @keyframes flashSection {
+      0%   { transform: scale(1); opacity: 1; }
+      50%  { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .section.flash {
+      animation: flashSection 0.8s ease-in-out forwards;
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        padding: 40px 0;
+      }
+
+      .header h1 {
+        font-size: 2.4em;
+      }
+
+      .header p {
+        font-size: 1.1em;
+      }
+
+      .section {
+        padding: 15px;
+      }
+
+      .sidebar {
+        padding: 15px;
+      }
+
+      .sidebar h2 {
+        font-size: 1.3em;
+      }
+
+      .sidebar a {
+        font-size: 1em;
+        padding: 8px 12px;
+      }
+
+      #reviews .review-card {
+        flex: 1 1 100%;
+      }
+
+      #products .products-container {
+        grid-template-columns: 1fr;
+      }
+
+      #products .product-image {
+        max-height: 150px;
+      }
+
+      .footer-shop-link, .footer-discord-link {
+        font-size: 1em;
+        padding: 8px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader"></div>
+  <div class="header">
+    <h1>Draxxil's Remakes!</h1>
+    <p id="typewriter">Draxxil's Remakes! Official Site</p>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="#" onclick="showDiscordOverlay()">Join Our Discord</a></li>
+        <li><a href="#products" id="scrollToProducts">Products</a></li>
+      </ul>
+    </div>
+
+    <div class="section" id="products">
+      <h2>Our Products</h2>
+      <div class="products-container">
+        <div class="product-card">
+          <img src="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/0x1900-000000-80-0-0.jpg" alt="Montagem Lunar Esmeralda Remake!" class="product-image" onerror="this.src='https://via.placeholder.com/250x200?text=Image+Not+Found'; this.alt='Image failed to load: Montagem Lunar Esmeralda Remake!'">
+          <div class="product-title">Montagem Lunar Esmeralda Remake!</div>
+          <a href="#" class="product-button" onclick="showDownloadOverlay()">Download Remake!</a>
+        </div>
+        <div class="product-card">
+          <img src="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/artworks-jE0xNdzhN3RT-0-t500x500.jpg" alt="Espaco Liminal Remake!" class="product-image" onerror="this.src='https://via.placeholder.com/250x200?text=Image+Not+Found'; this.alt='Image failed to load: Espaco Liminal Remake!'">
+          <div class="product-title">Espaco Liminal Remake!</div>
+          <a href="#" class="product-button" onclick="showDownloadOverlay()">Download Remake!</a>
+        </div>
+        <div class="product-card">
+          <img src="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/download%20(1).jpg" alt="Montagem Supersonic Remake!" class="product-image" onerror="this.src='https://via.placeholder.com/250x200?text=Image+Not+Found'; this.alt='Image failed to load: Montagem Supersonic Remake!'">
+          <div class="product-title">Montagem Supersonic Remake!</div>
+          <a href="#" class="product-button" onclick="showDownloadOverlay()">Download Remake!</a>
+        </div>
+        <div class="product-card">
+          <img src="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/artworks-CBJLTKIo8dli-0-t500x500.jpg" alt="ACIDO Remake!" class="product-image" onerror="this.src='https://via.placeholder.com/250x200?text=Image+Not+Found'; this.alt='Image failed to load: ACIDO Remake!'">
+          <div class="product-title">ACIDO Remake!</div>
+          <a href="#" class="product-button" onclick="showDownloadOverlay()">Download Remake!</a>
+        </div>
+        <div class="product-card">
+          <img src="https://raw.githubusercontent.com/BoberKurwa762/seeker/main/800x800cc.jpg" alt="Senta Cara Remake!" class="product-image" onerror="this.src='https://via.placeholder.com/250x200?text=Image+Not+Found'; this.alt='Image failed to load: Senta Cara Remake!'">
+          <div class="product-title">Senta Cara Remake!</div>
+          <a href="#" class="product-button" onclick="showDownloadOverlay()">Download Remake!</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="reviews">
+      <h2>Customer Reviews</h2>
+      <div class="reviews-container">
+        <div class="review-card">
+          <p class="review-text">"Draxxil's remakes are so good bro"</p>
+          <p class="review-author">Prod. Gabryll</p>
+          <p class="review-rating">★★★★★</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="download-overlay" id="downloadOverlay">
+    <div class="overlay-card">
+      <p id="overlayMessage">Redirecting to discord..</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Draxxil's Remakes. All rights reserved.</p>
+    <p>
+      <a href="https://discord.gg/wH4JbsrCpC" class="footer-discord-link">Discord</a> |
+      <a href="#products" class="footer-shop-link">Products!</a>
+    </p>
+  </div>
+
+  <script>
+    // Preloader
+    window.addEventListener('load', () => {
+      const preloader = document.querySelector('.preloader');
+      preloader.classList.add('hidden');
+      document.body.classList.add('loaded');
+      setTimeout(() => {
+        preloader.style.display = 'none';
+      }, 500);
+    });
+
+    // Debounce function for scroll
+    function debounce(func, wait) {
+      let timeout;
+      return function (...args) {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+      };
+    }
+
+    function showDownloadOverlay() {
+      const overlay = document.getElementById('downloadOverlay');
+      const overlayMessage = document.getElementById('overlayMessage');
+      overlayMessage.textContent = 'Redirecting to discord for download..';
+      overlay.style.display = 'flex';
+      setTimeout(() => {
+        window.location.href = 'https://discord.gg/wH4JbsrCpC';
+      }, 1500);
+    }
+
+    function showDiscordOverlay() {
+      const overlay = document.getElementById('downloadOverlay');
+      const overlayMessage = document.getElementById('overlayMessage');
+      overlayMessage.textContent = 'Redirecting to our Discord community..';
+      overlay.style.display = 'flex';
+      setTimeout(() => {
+        window.location.href = 'https://discord.gg/wH4JbsrCpC';
+      }, 1500);
+    }
+
+    // Highlight active sidebar link for Products
+    document.getElementById('scrollToProducts').addEventListener('click', debounce(function (e) {
+      e.preventDefault();
+      const section = document.getElementById('products');
+      section.classList.add('flash');
+      section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // Add active class to Products link
+      document.querySelectorAll('.sidebar a').forEach(link => {
+        link.classList.remove('active');
+      });
+      this.classList.add('active');
+
+      setTimeout(() => {
+        section.classList.remove('flash');
+      }, 800);
+    }, 100));
+
+    // Typewriter effect for header p tag
+    const messages = [
+      "Draxxil's Remakes! Official Site",
+      "Thanks for checking out our website",
+      "Get our remakes on our discord server!"
+    ];
+    const typewriterElement = document.getElementById('typewriter');
+    let currentMessageIndex = 0;
+
+    function typeWriter(text, callback) {
+      let i = 0;
+      typewriterElement.textContent = '';
+      typewriterElement.classList.add('typewriter');
+      typewriterElement.classList.remove('fade-out');
+      typewriterElement.classList.add('fade-in');
+
+      function type() {
+        if (i < text.length) {
+          typewriterElement.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, 60);
+        } else {
+          typewriterElement.classList.remove('typewriter');
+          setTimeout(() => {
+            typewriterElement.classList.remove('fade-in');
+            typewriterElement.classList.add('fade-out');
+            setTimeout(callback, 400);
+          }, 1500);
+        }
+      }
+      type();
+    }
+
+    function cycleMessages() {
+      typeWriter(messages[currentMessageIndex], () => {
+        currentMessageIndex = (currentMessageIndex + 1) % messages.length;
+        setTimeout(cycleMessages, 400);
+      });
+    }
+
+    // Start typewriter effect
+    setTimeout(cycleMessages, 500);
+  </script>
+</body>
+</html>
